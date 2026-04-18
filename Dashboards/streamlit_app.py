@@ -28,7 +28,12 @@ def end_card():
     st.markdown("</div>", unsafe_allow_html=True)
 
 # -------------------- LOAD DATA --------------------
-df = pd.read_csv(r"C:\Users\Prashastini N\Documents\Project_DA\Customer_Segmentation_&_Churn_Pattern_Analytics_in_European_Banking\Data\Churn_data.csv")
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+csv_path = BASE_DIR / "Data" / "Churn_data.csv"
+
+df = pd.read_csv(csv_path)
 
 # -------------------- FIX COLUMNS --------------------
 df['ActivityStatus'] = df['IsActiveMember'].map({1: 'Active', 0: 'Inactive'})
